@@ -39,7 +39,7 @@ Optional:
                     - tags (optional)
                     - vpc_identifier (required)
                 - self_managed_lattice_resource (optional, block):
-                    - resource_configuration_identifier (required)
+                    - resource_configuration_identifier (optional)
             - private_endpoint_overrides (optional, block):
                 - domain (required)
                 - private_endpoint (optional, block):
@@ -51,7 +51,7 @@ Optional:
                         - tags (optional)
                         - vpc_identifier (required)
                     - self_managed_lattice_resource (optional, block):
-                        - resource_configuration_identifier (required)
+                        - resource_configuration_identifier (optional)
     - interceptor_configuration (block):
         - input_configuration (optional, block):
             - pass_request_headers (required)
@@ -116,7 +116,7 @@ EOT
             vpc_identifier           = string
           })))
           self_managed_lattice_resource = optional(list(object({
-            resource_configuration_identifier = string
+            resource_configuration_identifier = optional(string)
           })))
         })))
         private_endpoint_overrides = optional(list(object({
@@ -131,7 +131,7 @@ EOT
               vpc_identifier           = string
             })))
             self_managed_lattice_resource = optional(list(object({
-              resource_configuration_identifier = string
+              resource_configuration_identifier = optional(string)
             })))
           })))
         })))
