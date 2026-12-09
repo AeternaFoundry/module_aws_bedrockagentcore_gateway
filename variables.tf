@@ -71,6 +71,10 @@ Optional:
             - streaming_configuration (optional, block):
                 - enable_response_streaming (optional)
             - supported_versions (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -165,6 +169,11 @@ EOT
         supported_versions = optional(set(string))
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
